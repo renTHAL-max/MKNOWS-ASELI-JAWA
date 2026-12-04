@@ -84,7 +84,7 @@ const NewTrainingPage: React.FC<NewTrainingPageProps> = ({ programs }) => {
             animate={{ opacity: 1, y: 0 }}
             className="font-montserrat font-bold text-4xl md:text-5xl lg:text-6xl text-white mb-4"
           >
-            New Topics 2026
+            New Topics 2027
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}

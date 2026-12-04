@@ -4,7 +4,9 @@ import { NextPage } from "next";
 const ConsultingPage: NextPage = () => {
   return (
     <>
-      <ConsultingModules />
+      <div className="pt-[80px]">
+        <ConsultingModules />
+      </div>
     </>
   );
 };

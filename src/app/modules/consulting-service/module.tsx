@@ -16,7 +16,7 @@ export const ConsultingModules: FC = () => {
     window.open(url, "_blank");
   };
   return (
-    <div className="pt-[120px]">
+    <div className="pt-0">
       <HeroSection handleClick={handleClick} />
       <BenefitseSection />
       <OpportunitySection />

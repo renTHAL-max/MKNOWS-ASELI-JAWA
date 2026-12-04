@@ -3,7 +3,7 @@ import { NextPage } from "next";
 
 const ConsultingPage: NextPage = () => {
   return (
-    <div className="pt-[120px]">
+    <div className="pt-[80px]">
       <ClientsModules />
     </div>
   );

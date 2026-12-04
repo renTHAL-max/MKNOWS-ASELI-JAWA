@@ -13,7 +13,7 @@ const Page = () => {
       {/* 4. INI WRAPPER KONTEN ANDA */}
       {/* SEMUA sisa konten halaman (hero, main, footer) masuk ke sini */}
       <div className="relative">
-        <section className="hero text-center pt-[20px] pb-[20px] px-[20px] mt-[100px] text-white font-montserrat">
+        <section className="hero text-center pt-[20px] pb-[20px] px-[20px] mt-[80px] text-white font-montserrat">
           <h2 className="font-bold mt-[80px] text-[35px] md:text-[40px] lg:text-[48px]">
             Vision & Mission
           </h2>

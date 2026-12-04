@@ -1,6 +1,7 @@
 "use client";
 import CountUp from "react-countup";
-import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
 import { FaClock, FaBuilding, FaUsers, FaSmile } from "react-icons/fa";
 
 export default function StatisticCard({
@@ -14,33 +15,41 @@ export default function StatisticCard({
   description: string;
   iconType: "experience" | "inhouse" | "public" | "happy";
 }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+
   const iconMap = {
-    experience: <FaClock className="text-green-600 text-5xl mb-4" />,
-    inhouse: <FaBuilding className="text-green-600 text-5xl mb-4" />,
-    public: <FaUsers className="text-green-600 text-5xl mb-4" />,
-    happy: <FaSmile className="text-green-600 text-5xl mb-4" />,
+    experience: <FaClock className="text-[#70B946] text-2xl" />,
+    inhouse:    <FaBuilding className="text-[#70B946] text-2xl" />,
+    public:     <FaUsers className="text-[#70B946] text-2xl" />,
+    happy:      <FaSmile className="text-[#70B946] text-2xl" />,
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
-      className="bg-white rounded-2xl shadow-lg p-8 text-center w-[250px] hover:shadow-xl transition-all duration-300"
+    <div
+      ref={ref}
+      className="bg-white rounded-2xl p-6 w-[220px] border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center"
     >
-      <div className="flex justify-center">{iconMap[iconType]}</div>
+      {/* Icon */}
+      <div className="bg-[#E8F5E9] p-3 rounded-full inline-flex mb-4">
+        {iconMap[iconType]}
+      </div>
 
-      <h3 className="text-[#4697CE] text-4xl font-extrabold font-montserrat">
-        <CountUp end={value} duration={2} />+
+      {/* Number */}
+      <h3 className="text-[#02353C] text-4xl font-extrabold font-montserrat">
+        {inView ? <CountUp end={value} duration={2} separator="," /> : "0"}
+        <span className="text-[#70B946]">+</span>
       </h3>
 
-      <p className="text-black text-[28px] font-bold font-montserrat">
+      {/* Label */}
+      <p className="text-[#02353C] text-sm font-bold font-montserrat mt-1">
         {label}
       </p>
-      <p className="text-gray-700 text-[24px] font-montserrat font-medium">
+
+      {/* Description */}
+      <p className="text-gray-400 text-xs font-montserrat mt-0.5">
         {description}
       </p>
-    </motion.div>
+    </div>
   );
 }
