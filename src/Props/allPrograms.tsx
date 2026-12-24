@@ -24,7 +24,6 @@ export async function getAllPrograms(): Promise<TrainingProgram[]> {
     // List of all series endpoints
     const seriesEndpoints = [
       { endpoint: "new-training-2026", category: "New Training" },
-      { endpoint: "tech-series", category: "Tech Series" },
       { endpoint: "bnsp-series", category: "BNSP Certification" },
       { endpoint: "esg-series", category: "ESG Series" },
       { endpoint: "finance-series", category: "Finance Series" },

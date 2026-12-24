@@ -5,7 +5,8 @@ import TrainingProgramCard from "../TrainingProgramCard";
 import { motion } from "framer-motion";
 import { generateUniqueTrainingImage } from "@/Utils/uniqueImageGenerator";
 import { fuzzyMatch } from "@/Utils/fuzzySearch";
-import { fuzzyMatch } from "@/Utils/fuzzySearch";
+import PdfViewerModal from "@/Components/UI/PdfViewerModal";
+import { findMatchingPdfUrl } from "@/Utils/pdfMapping";
 
 interface SeriesProgram {
   id: number;
@@ -19,6 +20,8 @@ interface SeriesDetailPageProps {
   seriesDescription?: string;
   programs: SeriesProgram[];
   categoryColor?: string;
+  seriesEndpoint?: string;
+  pdfFilenames?: string[];
 }
 
 // Function to generate image URL based on title
@@ -32,9 +35,13 @@ const SeriesDetailPage: React.FC<SeriesDetailPageProps> = ({
   seriesDescription,
   programs,
   categoryColor = "#70B946",
+  seriesEndpoint = "",
+  pdfFilenames = [],
 }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredPrograms, setFilteredPrograms] = useState(programs);
+  const [activePdfUrl, setActivePdfUrl] = useState<string | null>(null);
+  const [activePdfTitle, setActivePdfTitle] = useState<string>("");
 
   // Handle search with fuzzy matching (tolerates typos)
   const handleSearch = (value: string) => {
@@ -51,6 +58,14 @@ const SeriesDetailPage: React.FC<SeriesDetailPageProps> = ({
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#02353C] via-[#0a5a66] to-gray-50">
+      {activePdfUrl && (
+        <PdfViewerModal
+          pdfUrl={activePdfUrl}
+          programTitle={activePdfTitle}
+          onClose={() => setActivePdfUrl(null)}
+        />
+      )}
+
       {/* Hero Section */}
       <div className="relative pt-32 pb-20 px-4 md:px-8 lg:px-16 overflow-hidden">
         {/* Background decorations */}
@@ -186,18 +201,35 @@ const SeriesDetailPage: React.FC<SeriesDetailPageProps> = ({
           {filteredPrograms.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
               {filteredPrograms.map((program, index) => (
-                <TrainingProgramCard
-                  key={program.id}
-                  id={program.id}
-                  title={program.title}
-                  imageSrc={generateImageForProgram(program.title, program.id)}
-                  dates={program.dates}
-                  category={seriesName}
-                  level="Professional"
-                  duration="2 Days"
-                  slug={`/training/program/${program.id}`}
-                  index={index}
-                />
+                <div key={program.id} className="flex flex-col gap-2">
+                  <TrainingProgramCard
+                    id={program.id}
+                    title={program.title}
+                    imageSrc={generateImageForProgram(program.title, program.id)}
+                    dates={program.dates}
+                    category={seriesName}
+                    mode="Online & Offline"
+                    duration="2 Days"
+                    slug={`/training/program/${program.id}`}
+                    index={index}
+                  />
+                  {(() => {
+                    const pdfUrl = findMatchingPdfUrl(program.title, seriesEndpoint, pdfFilenames);
+                    if (!pdfUrl) return null;
+                    return (
+                      <button
+                        onClick={() => { setActivePdfUrl(pdfUrl); setActivePdfTitle(program.title); }}
+                        className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-[#02353C] hover:bg-[#0a5a66] text-white font-montserrat font-semibold rounded-xl transition-all duration-300 text-sm"
+                      >
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                        Lihat Materi PDF
+                      </button>
+                    );
+                  })()}
+                </div>
               ))}
             </div>
           ) : (

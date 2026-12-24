@@ -76,13 +76,6 @@ export function getSeriesMetadata(seriesSlug: string): {
     string,
     { name: string; title: string; description: string; color: string }
   > = {
-    "tech-series": {
-      name: "Tech Series",
-      title: "Technology & Innovation Training Series",
-      description:
-        "Program pelatihan teknologi terkini meliputi AI, development, UI/UX, dan digital skills untuk meningkatkan kompetensi profesional di era digital.",
-      color: "#3B82F6",
-    },
     "bnsp-series": {
       name: "BNSP Certification",
       title: "BNSP Certification Series",
