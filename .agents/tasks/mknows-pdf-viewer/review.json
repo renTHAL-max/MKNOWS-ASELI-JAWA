@@ -1,0 +1,15 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "id": "BUILD_EXPORT_FAILED",
+      "file": ".next/export-detail.json",
+      "line": null,
+      "summary": "Build export recorded as failed; 3 of 9 series pages missing from static artifacts",
+      "detail": "`.next/export-detail.json` contains `{\"success\": false}`. Static prerender artifacts are present for only 6 of 9 series (bnsp-series, esg-series, finance-series, hc-training-series, leadership-series, sales-marketing-series). Missing: credit-collection-series, new-training-2026, office-adm-series. The commit message 'feat: remove tech-series, add PDF viewer per program' contains no build output. The review brief requires verifying that `npm run build` completed without errors from the coder's commit message evidence; that evidence is absent and the artifact contradicts it.",
+      "consequence": "Three series pages (credit-collection-series, new-training-2026, office-adm-series) were not statically generated. While they can still be served dynamically at runtime (no `output: 'export'` configured), the build export itself failed — meaning a full static deployment would be missing these routes.",
+      "correction": "Re-run `npm run build` with the JSON server running (so all 9 endpoints return data during static generation) and confirm zero errors in the build output. Attach or commit the successful build output as evidence."
+    }
+  ],
+  "reviewDoc": "c:\\Users\\Ilman Fadhil\\Downloads\\M-Knows Consulting Web Updated\\MKNOWS-ASELI-JAWA\\.agents\\tasks\\mknows-pdf-viewer\\review.md"
+}
