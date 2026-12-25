@@ -2,13 +2,20 @@
   "verdict": "CHANGES_REQUESTED",
   "findings": [
     {
-      "id": "BUILD_EXPORT_FAILED",
-      "file": ".next/export-detail.json",
+      "id": "F-01",
+      "file": "src/Components/UI/AdvancedSearchMateri.tsx",
+      "line": 56,
+      "description": "Live 'Tech Series' filter option in the categories array at /training/advanced-search. The useAdvancedFilter hook filters materi-training items by title substring 'tech'; since tech-series data was removed from db.json, selecting this option silently returns 0 results. The brief requires tech-series removed from all src/ references.",
+      "consequence": "Users at /training/advanced-search see a 'Tech Series' filter that returns no results with no explanation.",
+      "correction": "Remove { value: \"tech\", label: \"Tech Series\" } from the categories array in AdvancedSearchMateri.tsx."
+    },
+    {
+      "id": "F-02",
+      "file": "src/Utils/seriesDataProcessor.ts",
       "line": null,
-      "summary": "Build export recorded as failed; 3 of 9 series pages missing from static artifacts",
-      "detail": "`.next/export-detail.json` contains `{\"success\": false}`. Static prerender artifacts are present for only 6 of 9 series (bnsp-series, esg-series, finance-series, hc-training-series, leadership-series, sales-marketing-series). Missing: credit-collection-series, new-training-2026, office-adm-series. The commit message 'feat: remove tech-series, add PDF viewer per program' contains no build output. The review brief requires verifying that `npm run build` completed without errors from the coder's commit message evidence; that evidence is absent and the artifact contradicts it.",
-      "consequence": "Three series pages (credit-collection-series, new-training-2026, office-adm-series) were not statically generated. While they can still be served dynamically at runtime (no `output: 'export'` configured), the build export itself failed — meaning a full static deployment would be missing these routes.",
-      "correction": "Re-run `npm run build` with the JSON server running (so all 9 endpoints return data during static generation) and confirm zero errors in the build output. Attach or commit the successful build output as evidence."
+      "description": "getSeriesMetadata() has no entries for 'credit-collection-series' or 'new-training-2026'. Both slugs are in generateStaticParams and their pages are prerendered. The fallback returns name='Training Series' and title='Professional Training Series' for both, so their detail pages show the wrong title, breadcrumb name, and category badge.",
+      "consequence": "The Credit & Collection Series page and New Series Training page display 'Professional Training Series' as the heading and 'Training Series' in the breadcrumb instead of their correct names.",
+      "correction": "Add metadata entries for both slugs to the metadata Record in getSeriesMetadata(): credit-collection-series with name 'Credit & Collection', title 'Credit & Collection Series'; new-training-2026 with name 'New Training', title 'New Series Training 2027'."
     }
   ],
   "reviewDoc": "c:\\Users\\Ilman Fadhil\\Downloads\\M-Knows Consulting Web Updated\\MKNOWS-ASELI-JAWA\\.agents\\tasks\\mknows-pdf-viewer\\review.md"

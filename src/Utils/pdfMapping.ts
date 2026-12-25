@@ -18,14 +18,17 @@ export const SERIES_PDF_FOLDER_MAP: Record<string, string> = {
  * Normalize a string for fuzzy matching:
  * - lowercase
  * - remove leading digits and underscores (e.g. "01_", "02_")
- * - replace underscores with spaces
- * - remove special characters except alphanumeric and spaces
+ * - replace underscores and hyphens with spaces
+ * - replace & with "and"
+ * - remove remaining special characters
+ * - collapse whitespace
  */
 export function normalizePdfName(name: string): string {
   return name
-    .replace(/^\d+[_\s-]+/, "")
-    .replace(/_/g, " ")
-    .replace(/[^a-zA-Z0-9\s]/g, " ")
+    .replace(/^\d+[_\s-]+/, "")   // hapus nomor di awal: "01_"
+    .replace(/[_\-]+/g, " ")       // underscore & hyphen → spasi
+    .replace(/&/g, "and")          // & → and
+    .replace(/[^a-zA-Z0-9\s]/g, " ") // hapus karakter lain
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();
@@ -46,26 +49,38 @@ export function findMatchingPdfUrl(
 
   const normalizedTitle = normalizePdfName(programTitle);
 
+  // Pass 1: exact substring match
   for (const filename of pdfFilenames) {
     const normalizedFilename = normalizePdfName(filename);
-
     if (
       normalizedFilename.includes(normalizedTitle) ||
-      normalizedTitle.includes(normalizedFilename) ||
-      _wordsOverlap(normalizedTitle, normalizedFilename)
+      normalizedTitle.includes(normalizedFilename)
     ) {
-      const encodedFolder = encodeURIComponent(folder);
-      const encodedFilename = encodeURIComponent(filename + ".pdf");
-      return `/${encodedFolder}/${encodedFilename}`;
+      return _buildUrl(folder, filename);
+    }
+  }
+
+  // Pass 2: word overlap match (60% threshold)
+  for (const filename of pdfFilenames) {
+    const normalizedFilename = normalizePdfName(filename);
+    if (_wordsOverlap(normalizedTitle, normalizedFilename)) {
+      return _buildUrl(folder, filename);
     }
   }
 
   return null;
 }
 
+function _buildUrl(folder: string, filenameWithoutExt: string): string {
+  // folder name may contain spaces & special chars — encode each segment separately
+  const encodedFolder = folder.split("/").map(encodeURIComponent).join("/");
+  const encodedFilename = encodeURIComponent(filenameWithoutExt + ".pdf");
+  return `/${encodedFolder}/${encodedFilename}`;
+}
+
 function _wordsOverlap(a: string, b: string): boolean {
-  const wordsA = a.split(" ").filter((w) => w.length > 2);
-  const wordsB = b.split(" ").filter((w) => w.length > 2);
+  const wordsA = a.split(" ").filter((w) => w.length > 3);
+  const wordsB = b.split(" ").filter((w) => w.length > 3);
   if (wordsA.length === 0 || wordsB.length === 0) return false;
   const shorter = wordsA.length <= wordsB.length ? wordsA : wordsB;
   const longer = wordsA.length > wordsB.length ? wordsA : wordsB;

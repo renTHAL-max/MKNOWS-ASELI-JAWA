@@ -201,32 +201,37 @@ const SeriesDetailPage: React.FC<SeriesDetailPageProps> = ({
           {filteredPrograms.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
               {filteredPrograms.map((program, index) => (
-                <div key={program.id} className="flex flex-col gap-2">
-                  <TrainingProgramCard
-                    id={program.id}
-                    title={program.title}
-                    imageSrc={generateImageForProgram(program.title, program.id)}
-                    dates={program.dates}
-                    category={seriesName}
-                    mode="Online & Offline"
-                    duration="2 Days"
-                    slug={`/training/program/${program.id}`}
-                    index={index}
-                  />
+              <div key={program.id} className="flex flex-col gap-2">
                   {(() => {
                     const pdfUrl = findMatchingPdfUrl(program.title, seriesEndpoint, pdfFilenames);
-                    if (!pdfUrl) return null;
                     return (
-                      <button
-                        onClick={() => { setActivePdfUrl(pdfUrl); setActivePdfTitle(program.title); }}
-                        className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-[#02353C] hover:bg-[#0a5a66] text-white font-montserrat font-semibold rounded-xl transition-all duration-300 text-sm"
-                      >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                        </svg>
-                        Lihat Materi PDF
-                      </button>
+                      <>
+                        <TrainingProgramCard
+                          id={program.id}
+                          title={program.title}
+                          imageSrc={generateImageForProgram(program.title, program.id)}
+                          dates={program.dates}
+                          category={seriesName}
+                          mode="Online & Offline"
+                          duration="2 Days"
+                          slug={`/training/program/${program.id}`}
+                          index={index}
+                          seriesEndpoint={seriesEndpoint}
+                          pdfUrl={pdfUrl || undefined}
+                        />
+                        {pdfUrl && (
+                          <button
+                            onClick={() => { setActivePdfUrl(pdfUrl); setActivePdfTitle(program.title); }}
+                            className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-[#02353C] hover:bg-[#0a5a66] text-white font-montserrat font-semibold rounded-xl transition-all duration-300 text-sm"
+                          >
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                            Lihat Materi PDF
+                          </button>
+                        )}
+                      </>
                     );
                   })()}
                 </div>

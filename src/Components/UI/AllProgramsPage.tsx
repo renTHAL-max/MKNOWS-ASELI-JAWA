@@ -18,6 +18,7 @@ interface TrainingProgram {
   imageSrc: string;
   priceOnline?: number;
   priceOffline?: number;
+  pdfUrl?: string;
 }
 
 interface AllProgramsPageProps {
@@ -352,12 +353,14 @@ const AllProgramsPage: React.FC<AllProgramsPageProps> = ({
                   imageSrc={program.imageSrc || `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%2302353C'/%3E%3C/svg%3E`}
                   dates={program.dates}
                   category={program.category}
-                  mode={program.level} 
+                  mode={program.level}
                   duration={program.duration}
                   priceOnline={program.priceOnline}
                   priceOffline={program.priceOffline}
                   slug={`/training/program/${program.id}`}
                   index={startIndex + index}
+                  seriesEndpoint={program.series}
+                  pdfUrl={program.pdfUrl}
                 />
               ))}
             </div>

@@ -16,6 +16,8 @@ interface TrainingProgramCardProps {
   index?: number;
   priceOnline?: number;
   priceOffline?: number;
+  seriesEndpoint?: string;
+  pdfUrl?: string;
 }
 
 const TrainingProgramCard: React.FC<TrainingProgramCardProps> = ({
@@ -29,6 +31,8 @@ const TrainingProgramCard: React.FC<TrainingProgramCardProps> = ({
   index = 0,
   priceOnline,
   priceOffline,
+  seriesEndpoint,
+  pdfUrl,
 }) => {
   // Format price to jt format (e.g., 2,9jt or 5,8jt)
   const formatPrice = (price?: number) => {
@@ -185,7 +189,7 @@ const TrainingProgramCard: React.FC<TrainingProgramCardProps> = ({
 
         {/* CTA Button - Always at bottom */}
         <Link
-          href={`/training/preview-jadwal?title=${encodeURIComponent(title)}`}
+          href={`/training/preview-jadwal?title=${encodeURIComponent(title)}${seriesEndpoint ? `&series=${encodeURIComponent(seriesEndpoint)}` : ''}${pdfUrl ? `&pdf=${encodeURIComponent(pdfUrl)}` : ''}`}
           className="block w-full text-center bg-[#70B946] hover:bg-[#5fa037] text-white font-montserrat font-semibold py-3 px-4 rounded-xl transition-all duration-300 transform group-hover:scale-105 mt-auto flex items-center justify-center gap-2"
         >
           <svg

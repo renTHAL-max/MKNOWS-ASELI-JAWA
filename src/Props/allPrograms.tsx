@@ -1,5 +1,8 @@
+import fs from "fs";
+import path from "path";
 import { fetchData } from "@/Services/api_service";
 import { generateUniqueTrainingImage } from "@/Utils/uniqueImageGenerator";
+import { SERIES_PDF_FOLDER_MAP, findMatchingPdfUrl } from "@/Utils/pdfMapping";
 
 interface TrainingProgram {
   id: number;
@@ -12,6 +15,7 @@ interface TrainingProgram {
   imageSrc: string;
   priceOnline: number;
   priceOffline: number;
+  pdfUrl?: string;
 }
 
 /**
@@ -50,6 +54,21 @@ export async function getAllPrograms(): Promise<TrainingProgram[]> {
       try {
         const res = await fetchData.get(`/${endpoint}`);
         const seriesData = res.data;
+
+        // Baca daftar PDF dari folder public untuk series ini
+        const folderName = SERIES_PDF_FOLDER_MAP[endpoint];
+        let pdfFilenames: string[] = [];
+        if (folderName) {
+          try {
+            const pdfDir = path.join(process.cwd(), "public", folderName);
+            const files = fs.readdirSync(pdfDir);
+            pdfFilenames = files
+              .filter((f) => f.toLowerCase().endsWith(".pdf"))
+              .map((f) => f.replace(/\.pdf$/i, ""));
+          } catch {
+            pdfFilenames = [];
+          }
+        }
 
         if (Array.isArray(seriesData) && seriesData.length > 0) {
           const firstSeries = seriesData[0];
@@ -127,11 +146,12 @@ export async function getAllPrograms(): Promise<TrainingProgram[]> {
                   dates: dates,
                   category: category,
                   series: endpoint,
-                  level: mode, // "Online", "Offline", or "Online & Offline"
+                  level: mode,
                   duration: duration,
                   priceOnline: priceOnline,
                   priceOffline: priceOffline,
                   imageSrc: generateUniqueTrainingImage(programTitle, programId),
+                  pdfUrl: findMatchingPdfUrl(programTitle, endpoint, pdfFilenames) || undefined,
                 });
               }
             });

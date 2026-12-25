@@ -53,7 +53,6 @@ const AdvancedSearchMateri = ({
   // Define filter options based on M-Knows categories
   const categories: FilterOption[] = [
     { value: "ai", label: "AI & Technology" },
-    { value: "tech", label: "Tech Series" },
     { value: "bnsp", label: "BNSP Certification" },
     { value: "esg", label: "ESG Series" },
     { value: "finance", label: "Finance Series" },

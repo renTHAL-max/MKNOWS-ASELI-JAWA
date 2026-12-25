@@ -1,32 +1,35 @@
-# Code Review: Remove tech-series + PDF Viewer Feature
+# Code Review – M-Knows PDF Viewer & Tech-Series Removal
 
-**Commit:** `7d304d8` — `feat: remove tech-series, add PDF viewer per program`  
-**Files changed:** 7 (247 insertions, 517 deletions)
+**Commits reviewed:** `7d304d8` (feat: remove tech-series, add PDF viewer per program) and `68e1a12` (fix: start JSON server during build)  
+**Verdict: CHANGES_REQUESTED**
 
 ---
 
-## 1. tech-series Removal
+## Build Evidence
+
+Commit `68e1a12` message records: *"npm run build: Compiled OK in 81s, TypeScript OK in 42s, 44/44 static pages in 24s."* Accepted as recorded build evidence.
+
+---
+
+## Checklist Results
+
+### 1. `tech-series` removal
 
 | Location | Status |
 |---|---|
-| `src/Props/allPrograms.tsx` | ✅ Removed (`{ endpoint: "tech-series", category: "Tech Series" }`) |
-| `src/Utils/seriesDataProcessor.ts` | ✅ Removed metadata block for `"tech-series"` |
-| `src/app/training/search-training/[slug]/page.tsx` — `generateStaticParams` | ✅ No `tech-series` slug present |
-| `src/DB/db.json` | ✅ No `tech-series` key; no slug referencing it in `materi-training` |
+| `src/Props/allPrograms.tsx` | ✅ Removed |
+| `src/Utils/seriesDataProcessor.ts` metadata map | ✅ Not present |
+| `[slug]/page.tsx` `generateStaticParams` | ✅ Not present |
+| `src/DB/db.json` top-level keys | ✅ Not present (`tech-series` was deleted; 9 required series remain) |
+| `src/Components/UI/AdvancedSearchMateri.tsx` line 56 | ⚠️ **Remnant — see F-01** |
+| `src/Utils/imageGenerator.ts` line 221 | Not a reachable path; `getCategoryImage` is never called |
+| `src/Components/CardMateri.tsx` line 5 | Comment only; not a live reference |
 
-Remaining occurrences in `src/`:
-- `src/Components/CardMateri.tsx` line 5: code comment `// Extract series slug from slug path (e.g., "search-training/tech-series" -> "tech-series")` — not live code, not a blocker.
-- `src/DB/db.backup*.json` (3 files): backup files not imported anywhere in the application bundle — not a blocker.
+### 2. `pdfMapping.ts` — 9-series folder mapping
 
-**Verdict: tech-series is fully removed from all live code paths.**
+All 9 map keys and their values match the actual `public/` folder names exactly:
 
----
-
-## 2. pdfMapping.ts — Folder Name Accuracy
-
-All 9 endpoint slugs are mapped and all 9 target folders exist in `/public`:
-
-| Slug | Mapped folder | Folder exists |
+| Endpoint | Map value | Matches folder |
 |---|---|---|
 | `credit-collection-series` | `Credit & Collection Series 2027` | ✅ |
 | `esg-series` | `Enviromental, Social & Governance Series 2027` | ✅ |
@@ -38,73 +41,73 @@ All 9 endpoint slugs are mapped and all 9 target folders exist in `/public`:
 | `sales-marketing-series` | `Sales & Marketing Series 2027` | ✅ |
 | `bnsp-series` | `Sertifikasi BNSP Series 2027` | ✅ |
 
-URL encoding via `encodeURIComponent` correctly handles spaces, `&`, and `,` in folder names (e.g., `Credit%20%26%20Collection%20Series%202027`). Next.js serves `/public` files at `/`, so the constructed URL `/encodedFolder/encodedFilename.pdf` resolves correctly.
-
----
-
-## 3. PdfViewerModal.tsx
+### 3. `PdfViewerModal.tsx`
 
 | Requirement | Status |
 |---|---|
-| iframe embed | ✅ `<iframe src={pdfUrl + "#toolbar=1..."} />` |
-| "Unduh PDF" download link | ✅ `<a href={pdfUrl} download>Unduh PDF</a>` |
-| Close button | ✅ Button with SVG ×× icon, `onClick={onClose}`, `aria-label="Tutup"` |
-| Tailwind CSS styling | ✅ Fully Tailwind — `fixed inset-0 z-50 flex items-center justify-center`, etc. |
-| Responsive design | ✅ `w-full max-w-5xl`, `height: 90vh`, `flex-col`, `p-4` |
-| Overlay click to close | ✅ `handleOverlayClick` checks `e.target === overlayRef.current` |
-| Escape key to close | ✅ `useEffect` keydown listener |
-| Body scroll lock | ✅ `document.body.style.overflow = "hidden"` on mount |
+| iframe embed | ✅ Present (line 86) |
+| "Unduh PDF" anchor tag with `download` attr | ✅ Present (line 55–64) |
+| Close (✕) button | ✅ Present (SVG X cross, line 65–78); `aria-label="Tutup"` |
+| Tailwind CSS styling | ✅ Throughout |
+| Responsive design | ✅ `w-full max-w-5xl`, `90vh` height, `p-4` mobile padding |
+| Escape key closes modal | ✅ keydown handler |
+| Overlay click closes modal | ✅ `handleOverlayClick` |
+
+### 4. `SeriesDetailPage.tsx`
+
+| Requirement | Status |
+|---|---|
+| No duplicate imports | ✅ Single imports for all used modules |
+| `seriesEndpoint` prop | ✅ Declared and destructured (line 23, 44) |
+| `pdfFilenames` prop | ✅ Declared and destructured (line 24, 45) |
+| PDF button shown only when match found | ✅ `if (!pdfUrl) return null` guard (line 198) |
+| Modal wired correctly | ✅ `setActivePdfUrl` / `setActivePdfTitle` on button click, modal conditioned on `activePdfUrl` |
+
+### 5. `[slug]/page.tsx`
+
+| Requirement | Status |
+|---|---|
+| Reads PDFs with `fs.readdirSync` | ✅ Lines 32–40; filters `.pdf`, strips extension |
+| Passes `pdfFilenames` to `SeriesDetailPage` | ✅ Line 70 |
+| `seriesEndpoint` passed as `slug` | ✅ Line 69 |
+| `params` awaited (Next.js 16) | ✅ `const { slug } = await params` |
+| `generateStaticParams` lists 9 slugs | ✅ All 9 required slugs present, no `tech-series` |
+| Error catch on missing folder | ✅ try/catch sets `pdfFilenames = []` |
+
+### 6. No other series removed
+
+Confirmed: db.json retains all 9 required series and no others were deleted.
 
 ---
 
-## 4. SeriesDetailPage.tsx
+## Blockers
 
-- No duplicate imports. `PdfViewerModal` imported from `@/Components/UI/PdfViewerModal` and `findMatchingPdfUrl` from `@/Utils/pdfMapping`.
-- Props `seriesEndpoint?: string` and `pdfFilenames?: string[]` added to `SeriesDetailPageProps` and destructured with defaults (`""` and `[]`).
-- PDF button uses an IIFE `{(() => { const pdfUrl = findMatchingPdfUrl(...); if (!pdfUrl) return null; return <button>; })()}` — button is only rendered when a PDF URL is found.
-- Modal state `activePdfUrl` / `activePdfTitle` wired: button sets both, `PdfViewerModal` renders when `activePdfUrl` is non-null, `onClose` sets it back to null.
+### F-01 — `tech-series` remnant in live `AdvancedSearchMateri.tsx`
 
----
+**File:** `src/Components/UI/AdvancedSearchMateri.tsx`, line 56  
+**Code:** `{ value: "tech", label: "Tech Series" }`  
+**Path:** This component is rendered at `/training/advanced-search` via `src/app/training/advanced-search/page.tsx` (confirmed live route). The `useAdvancedFilter` hook filters `materi-training` items by checking `item.title.toLowerCase().includes("tech")`. Since `tech-series` data was removed from db.json, selecting "Tech Series" returns 0 results with no feedback, exposing a broken filter option to users.  
+**Requirement:** The brief states tech-series must be removed from "all parts of the codebase" including "any other src/ references."  
+**Fix:** Remove `{ value: "tech", label: "Tech Series" }` from the `categories` array in `AdvancedSearchMateri.tsx`.
 
-## 5. [slug]/page.tsx
+### F-02 — `credit-collection-series` and `new-training-2026` missing metadata in `seriesDataProcessor.ts`
 
-- `fs.readdirSync` reads from `path.join(process.cwd(), 'public', folderName)`.
-- Filters for `.pdf` extension (case-insensitive), strips extension with `.replace(/\.pdf$/i, '')`.
-- `pdfFilenames` array passed to `<SeriesDetailPage pdfFilenames={pdfFilenames} />`.
-- `seriesEndpoint={slug}` passed correctly.
-- `await params` is the correct Next.js 16 / React 19 async params pattern.
-- `generateStaticParams` lists all 9 slugs matching the 9 `SERIES_PDF_FOLDER_MAP` keys.
-- Error handling: `fs.readdirSync` failure falls back to `pdfFilenames = []`, which gracefully suppresses PDF buttons without crashing.
+**File:** `src/Utils/seriesDataProcessor.ts`, `getSeriesMetadata()` function  
+**Path:** Both slugs are in `generateStaticParams` and therefore render as static pages. For unknown slugs, `getSeriesMetadata` returns the generic fallback `{ name: "Training Series", title: "Professional Training Series", description: "Program pelatihan profesional..." }`. Both `/training/search-training/credit-collection-series` and `/training/search-training/new-training-2026` will show "Professional Training Series" as their page title and "Training Series" in the breadcrumb and stats badge — wrong for every user who visits those pages.  
+**Requirement:** The user explicitly confirmed both series must be on the web with their own PDF folders. The correct display names are visible from db.json and public folder names (`Credit & Collection Series 2027`, `New Series Training 2027`).  
+**Fix:** Add entries for both slugs to the `metadata` Record in `getSeriesMetadata()`:
 
----
-
-## 6. Build Evidence
-
-**BLOCKER — Build export recorded as failed.**
-
-`.next/export-detail.json`:
-```json
-{ "version": 1, "outDirectory": "...", "success": false }
+```ts
+"credit-collection-series": {
+  name: "Credit & Collection",
+  title: "Credit & Collection Series",
+  description: "Program pelatihan kredit dan penagihan untuk meningkatkan kompetensi di bidang manajemen kredit, collection, dan risiko.",
+  color: "#3B82F6",
+},
+"new-training-2026": {
+  name: "New Training",
+  title: "New Series Training 2027",
+  description: "Program pelatihan terbaru yang dirancang untuk menjawab kebutuhan kompetensi terkini di dunia bisnis.",
+  color: "#70B946",
+},
 ```
-
-The static prerender artifacts in `.next/server/app/training/search-training/` contain HTML for only 6 of 9 series:
-- Present: `bnsp-series`, `esg-series`, `finance-series`, `hc-training-series`, `leadership-series`, `sales-marketing-series`
-- Missing: `credit-collection-series`, `new-training-2026`, `office-adm-series`
-
-The commit message (`feat: remove tech-series, add PDF viewer per program`) contains no build output. The review brief requires build completion without errors to be verified from the coder's commit message; neither the commit message nor the build artifacts support a successful build.
-
-The 3 missing series still route dynamically at runtime (no `output: 'export'` in `next.config.ts`), so they are not permanently broken, but the build export step itself failed. This is a material deviation from the stated requirement.
-
----
-
-## 7. No Unintended Series Removed
-
-`db.json` keys after the change: `bnsp-series`, `credit-collection-series`, `esg-series`, `finance-series`, `hc-training-series`, `leadership-series`, `new-training-2026`, `office-adm-series`, `sales-marketing-series`, `materi-training`, plus UI data keys. Only `tech-series` was removed. ✅
-
----
-
-## Verdict
-
-**CHANGES_REQUESTED**
-
-One blocker: `.next/export-detail.json` records `"success": false`, the commit message contains no build output, and 3 of 9 static pages (`credit-collection-series`, `new-training-2026`, `office-adm-series`) are absent from build artifacts. The coder must provide a successful `npm run build` run with no errors, or document why the export failure does not affect the deployment target.
