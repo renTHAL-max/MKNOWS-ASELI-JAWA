@@ -1,9 +1,12 @@
+import fs from 'fs';
+import path from 'path';
 import SeriesDetailPage from "@/Components/UI/SeriesDetailPage";
 import { fetchData } from "@/Services/api_service";
 import {
   processSeriesData,
   getSeriesMetadata,
 } from "@/Utils/seriesDataProcessor";
+import { SERIES_PDF_FOLDER_MAP } from '@/Utils/pdfMapping';
 import { SeriesData } from "@/Types/SeriesData";
 
 interface PageProps {
@@ -24,9 +27,24 @@ async function getSeriesData(slug: string) {
     const programs = processSeriesData(seriesData);
     const metadata = getSeriesMetadata(slug);
 
+    let pdfFilenames: string[] = [];
+    const folderName = SERIES_PDF_FOLDER_MAP[slug];
+    if (folderName) {
+      try {
+        const pdfDir = path.join(process.cwd(), 'public', folderName);
+        const files = fs.readdirSync(pdfDir);
+        pdfFilenames = files
+          .filter((f) => f.toLowerCase().endsWith('.pdf'))
+          .map((f) => f.replace(/\.pdf$/i, ''));
+      } catch {
+        pdfFilenames = [];
+      }
+    }
+
     return {
       programs,
       metadata,
+      pdfFilenames,
     };
   } catch (error) {
     console.error(`Error fetching ${slug} data:`, error);
@@ -59,7 +77,7 @@ export default async function Page({ params }: PageProps) {
     );
   }
 
-  const { programs, metadata } = data;
+  const { programs, metadata, pdfFilenames } = data;
 
   return (
     <SeriesDetailPage
@@ -68,6 +86,8 @@ export default async function Page({ params }: PageProps) {
       seriesDescription={metadata.description}
       programs={programs}
       categoryColor={metadata.color}
+      seriesEndpoint={slug}
+      pdfFilenames={pdfFilenames}
     />
   );
 }
@@ -75,7 +95,6 @@ export default async function Page({ params }: PageProps) {
 // Generate static params for all series
 export async function generateStaticParams() {
   return [
-    { slug: "tech-series" },
     { slug: "bnsp-series" },
     { slug: "esg-series" },
     { slug: "finance-series" },
@@ -84,5 +103,6 @@ export async function generateStaticParams() {
     { slug: "hc-training-series" },
     { slug: "office-adm-series" },
     { slug: "credit-collection-series" },
+    { slug: "new-training-2026" },
   ];
 }

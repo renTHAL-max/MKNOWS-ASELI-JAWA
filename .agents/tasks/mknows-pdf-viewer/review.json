@@ -1,0 +1,22 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "id": "F-01",
+      "file": "src/Components/UI/AdvancedSearchMateri.tsx",
+      "line": 56,
+      "description": "Live 'Tech Series' filter option in the categories array at /training/advanced-search. The useAdvancedFilter hook filters materi-training items by title substring 'tech'; since tech-series data was removed from db.json, selecting this option silently returns 0 results. The brief requires tech-series removed from all src/ references.",
+      "consequence": "Users at /training/advanced-search see a 'Tech Series' filter that returns no results with no explanation.",
+      "correction": "Remove { value: \"tech\", label: \"Tech Series\" } from the categories array in AdvancedSearchMateri.tsx."
+    },
+    {
+      "id": "F-02",
+      "file": "src/Utils/seriesDataProcessor.ts",
+      "line": null,
+      "description": "getSeriesMetadata() has no entries for 'credit-collection-series' or 'new-training-2026'. Both slugs are in generateStaticParams and their pages are prerendered. The fallback returns name='Training Series' and title='Professional Training Series' for both, so their detail pages show the wrong title, breadcrumb name, and category badge.",
+      "consequence": "The Credit & Collection Series page and New Series Training page display 'Professional Training Series' as the heading and 'Training Series' in the breadcrumb instead of their correct names.",
+      "correction": "Add metadata entries for both slugs to the metadata Record in getSeriesMetadata(): credit-collection-series with name 'Credit & Collection', title 'Credit & Collection Series'; new-training-2026 with name 'New Training', title 'New Series Training 2027'."
+    }
+  ],
+  "reviewDoc": "c:\\Users\\Ilman Fadhil\\Downloads\\M-Knows Consulting Web Updated\\MKNOWS-ASELI-JAWA\\.agents\\tasks\\mknows-pdf-viewer\\review.md"
+}

@@ -76,11 +76,18 @@ export function getSeriesMetadata(seriesSlug: string): {
     string,
     { name: string; title: string; description: string; color: string }
   > = {
-    "tech-series": {
-      name: "Tech Series",
-      title: "Technology & Innovation Training Series",
+    "new-training-2026": {
+      name: "New Training 2027",
+      title: "New Training Series 2027",
       description:
-        "Program pelatihan teknologi terkini meliputi AI, development, UI/UX, dan digital skills untuk meningkatkan kompetensi profesional di era digital.",
+        "Program pelatihan terbaru 2027 mencakup AI, teknologi digital, cyber security, dan keterampilan masa depan untuk meningkatkan daya saing profesional.",
+      color: "#70B946",
+    },
+    "credit-collection-series": {
+      name: "Credit & Collection",
+      title: "Credit & Collection Series",
+      description:
+        "Program pelatihan kredit dan penagihan untuk meningkatkan kompetensi dalam analisa kredit, manajemen risiko, dan strategi collection yang efektif.",
       color: "#3B82F6",
     },
     "bnsp-series": {
