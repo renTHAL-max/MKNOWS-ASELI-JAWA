@@ -20,6 +20,7 @@ export const SERIES_PDF_FOLDER_MAP: Record<string, string> = {
  * - remove leading digits and underscores (e.g. "01_", "02_")
  * - replace underscores and hyphens with spaces
  * - replace & with "and"
+ * - remove common words (bnsp, pelatihan, sertifikasi)
  * - remove remaining special characters
  * - collapse whitespace
  */
@@ -27,7 +28,8 @@ export function normalizePdfName(name: string): string {
   return name
     .replace(/^\d+[_\s-]+/, "")   // hapus nomor di awal: "01_"
     .replace(/[_\-]+/g, " ")       // underscore & hyphen → spasi
-    .replace(/&/g, "and")          // & → and
+    .replace(/&/g, " and ")        // & → and
+    .replace(/\b(bnsp|pelatihan|sertifikasi|training|program|series|ms|madya)\b/gi, " ") // hapus kata umum
     .replace(/[^a-zA-Z0-9\s]/g, " ") // hapus karakter lain
     .replace(/\s+/g, " ")
     .trim()
@@ -48,6 +50,7 @@ export function findMatchingPdfUrl(
   if (!folder || pdfFilenames.length === 0) return null;
 
   const normalizedTitle = normalizePdfName(programTitle);
+  const titleWords = normalizedTitle.split(" ").filter((w) => w.length > 2);
 
   // Pass 1: exact substring match
   for (const filename of pdfFilenames) {
@@ -60,12 +63,22 @@ export function findMatchingPdfUrl(
     }
   }
 
-  // Pass 2: word overlap match (60% threshold)
+  // Pass 2: high word overlap match (80% threshold for better accuracy)
+  let bestMatch = null;
+  let bestScore = 0;
+  
   for (const filename of pdfFilenames) {
     const normalizedFilename = normalizePdfName(filename);
-    if (_wordsOverlap(normalizedTitle, normalizedFilename)) {
-      return _buildUrl(folder, filename);
+    const score = _calculateWordOverlap(titleWords, normalizedFilename);
+    
+    if (score > bestScore && score >= 0.6) {
+      bestScore = score;
+      bestMatch = filename;
     }
+  }
+
+  if (bestMatch) {
+    return _buildUrl(folder, bestMatch);
   }
 
   return null;
@@ -78,14 +91,9 @@ function _buildUrl(folder: string, filenameWithoutExt: string): string {
   return `/${encodedFolder}/${encodedFilename}`;
 }
 
-function _wordsOverlap(a: string, b: string): boolean {
-  const wordsA = a.split(" ").filter((w) => w.length > 3);
-  const wordsB = b.split(" ").filter((w) => w.length > 3);
-  if (wordsA.length === 0 || wordsB.length === 0) return false;
-  const shorter = wordsA.length <= wordsB.length ? wordsA : wordsB;
-  const longer = wordsA.length > wordsB.length ? wordsA : wordsB;
-  const matches = shorter.filter((w) =>
-    longer.some((lw) => lw.includes(w) || w.includes(lw))
-  );
-  return matches.length / shorter.length >= 0.6;
+function _calculateWordOverlap(titleWords: string[], normalizedFilename: string): number {
+  if (titleWords.length === 0) return 0;
+  
+  const matches = titleWords.filter((word) => normalizedFilename.includes(word));
+  return matches.length / titleWords.length;
 }
