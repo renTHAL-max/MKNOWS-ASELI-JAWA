@@ -16,6 +16,7 @@ interface TrainingProgramCardProps {
   index?: number;
   priceOnline?: number;
   priceOffline?: number;
+  pdfUrl?: string; // PDF download link
 }
 
 const TrainingProgramCard: React.FC<TrainingProgramCardProps> = ({
@@ -29,6 +30,7 @@ const TrainingProgramCard: React.FC<TrainingProgramCardProps> = ({
   index = 0,
   priceOnline,
   priceOffline,
+  pdfUrl, // PDF URL prop
 }) => {
   // Format price to jt format (e.g., 2,9jt or 5,8jt)
   const formatPrice = (price?: number) => {
@@ -83,6 +85,25 @@ const TrainingProgramCard: React.FC<TrainingProgramCardProps> = ({
             <p className="relative z-10 leading-relaxed font-medium">{title}</p>
           </div>
         </div>
+
+        {/* PDF Badge - Below Title */}
+        {pdfUrl && (
+          <div className="mb-3">
+            <a
+              href={pdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block"
+            >
+              <span className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-montserrat font-semibold shadow-md flex items-center gap-2 transition-all duration-200 hover:shadow-lg">
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" />
+                </svg>
+                PDF
+              </span>
+            </a>
+          </div>
+        )}
 
         {/* Mode (Online/Offline/Both) - Below Title */}
         {mode && (
