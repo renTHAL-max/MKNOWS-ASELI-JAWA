@@ -45,6 +45,7 @@ export async function getAllPrograms(): Promise<TrainingProgram[]> {
     ];
 
     let programId = 1;
+    const seenTitles = new Set<string>(); // Track seen program titles to avoid duplicates
 
     // Fetch data from each series
     for (const { endpoint, category } of seriesEndpoints) {
@@ -63,24 +64,47 @@ export async function getAllPrograms(): Promise<TrainingProgram[]> {
               );
 
               if (programTitle && Array.isArray(programData[programTitle])) {
+                // Skip if this program title already exists (deduplication)
+                if (seenTitles.has(programTitle)) {
+                  return; // Skip duplicate
+                }
+                seenTitles.add(programTitle); // Mark as seen
+                
                 const schedules = programData[programTitle];
 
-                // Extract dates and convert year from 2026 to 2027
+                // Calculate days from first schedule date range
+                // Examples: "27-28 Jan" = 2 days, "18 Feb" = 1 day, "12-14 Mar" = 3 days
+                let calculatedDays = 1; // Default to 1 day
+                
+                if (schedules.length > 0 && schedules[0].data) {
+                  const firstSchedule = schedules[0].data;
+                  // Check if date range contains dash (e.g., "27-28" or "12-14")
+                  const dateParts = firstSchedule.split(' ')[0]; // Get "27-28" from "27-28 Jan"
+                  
+                  if (dateParts.includes('–') || dateParts.includes('-')) {
+                    // Split by either dash type
+                    const rangeParts = dateParts.split(/[–-]/);
+                    if (rangeParts.length === 2) {
+                      const startDay = parseInt(rangeParts[0].trim());
+                      const endDay = parseInt(rangeParts[1].trim());
+                      if (!isNaN(startDay) && !isNaN(endDay)) {
+                        calculatedDays = endDay - startDay + 1;
+                      }
+                    }
+                  }
+                  // If no dash found, it's a single day (already set to 1)
+                }
+                
+                // Extract dates and add year 2027
                 const dates = schedules
                   .filter((schedule: any) => schedule.data)
                   .map((schedule: any) => {
                     const dateStr = schedule.data;
-                    // Replace year 2026 with 2027 for display
-                    if (dateStr && dateStr.includes('2026')) {
-                      return dateStr.replace('2026', '2027');
-                    }
-                    return dateStr;
+                    // Add year 2027 to display
+                    return `${dateStr} 2027`;
                   });
-
-                // Count total schedules to determine sesi tier
-                const totalSchedules = schedules.length;
                 
-                // Determine pricing tiers based on Excel data:
+                // Determine pricing tiers based on calculated days:
                 // Tier 1 (4 sesi): 1 Day - Online: Rp 2.100.000 | Offline: Rp 2.900.000
                 // Tier 2 (8 sesi): 2 Days - Online: Rp 3.500.000 | Offline: Rp 5.800.000
                 // Tier 3 (12 sesi): 3 Days - Online: Rp 4.900.000 | Offline: Rp 8.700.000
@@ -89,19 +113,19 @@ export async function getAllPrograms(): Promise<TrainingProgram[]> {
                 let priceOnline: number;
                 let priceOffline: number;
                 
-                // Determine tier based on schedule count
-                if (totalSchedules >= 10) {
-                  // Tier 3: 12 sesi programs (high complexity)
+                // Determine tier based on calculated days from schedule
+                if (calculatedDays >= 3) {
+                  // Tier 3: 12 sesi programs (3 days)
                   duration = "3 Days";
                   priceOnline = 4900000;  // Rp 4.900.000
                   priceOffline = 8700000; // Rp 8.700.000
-                } else if (totalSchedules >= 6) {
-                  // Tier 2: 8 sesi programs (medium complexity)
+                } else if (calculatedDays === 2) {
+                  // Tier 2: 8 sesi programs (2 days)
                   duration = "2 Days";
                   priceOnline = 3500000;  // Rp 3.500.000
                   priceOffline = 5800000; // Rp 5.800.000
                 } else {
-                  // Tier 1: 4 sesi programs (standard)
+                  // Tier 1: 4 sesi programs (1 day)
                   duration = "1 Day";
                   priceOnline = 2100000;  // Rp 2.100.000
                   priceOffline = 2900000; // Rp 2.900.000

@@ -135,53 +135,54 @@ const TrainingProgramCard: React.FC<TrainingProgramCardProps> = ({
           )}
         </div>
 
-        {/* Dates - Show All Schedules - Fixed height wrapper */}
-        <div className="flex-grow">
-          {dates && dates.length > 0 && (
-            <div className="mb-4 min-h-[120px]">
-              <p className="text-xs font-montserrat font-semibold text-gray-500 mb-2">
-                Jadwal 2027:
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {dates.map((date, idx) => (
-                  <span
-                    key={idx}
-                    className="text-xs bg-[#AEC9B6]/30 text-[#02353C] px-2 py-1 rounded font-medium"
-                  >
-                    {date}
+        {/* Dates - Show All Schedules */}
+        {dates && dates.length > 0 && (
+          <div className="mb-4">
+            <p className="text-xs font-montserrat font-semibold text-gray-500 mb-2">
+              Jadwal 2027:
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {dates.map((date, idx) => (
+                <span
+                  key={idx}
+                  className="text-xs bg-[#AEC9B6]/30 text-[#02353C] px-2 py-1 rounded font-medium"
+                >
+                  {date}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Spacer to push price box down */}
+        <div className="flex-grow"></div>
+        
+        {/* Price Display - Always at consistent position */}
+        {(priceOnline || priceOffline) && (
+          <div className="mb-4 p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl border border-blue-200 shadow-sm">
+            <p className="text-sm font-bold text-blue-700 mb-3">
+              Investasi:
+            </p>
+            <div className="flex flex-col gap-2">
+              {priceOnline && (
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-semibold text-blue-700">Online:</span>
+                  <span className="text-base font-bold text-blue-700">
+                    Rp {formatPrice(priceOnline)}
                   </span>
-                ))}
-              </div>
+                </div>
+              )}
+              {priceOffline && (
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-semibold text-blue-700">Offline:</span>
+                  <span className="text-base font-bold text-blue-700">
+                    Rp {formatPrice(priceOffline)}
+                  </span>
+                </div>
+              )}
             </div>
-          )}
-          
-          {/* Price Display */}
-          {(priceOnline || priceOffline) && (
-            <div className="mb-4 p-3 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg border border-blue-200">
-              <p className="text-sm font-semibold text-blue-700 mb-2">
-                Investasi:
-              </p>
-              <div className="flex flex-col gap-1.5">
-                {priceOnline && (
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-semibold text-blue-700">Online:</span>
-                    <span className="text-sm font-semibold text-blue-700">
-                      Rp {formatPrice(priceOnline)}
-                    </span>
-                  </div>
-                )}
-                {priceOffline && (
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-semibold text-blue-700">Offline:</span>
-                    <span className="text-sm font-semibold text-blue-700">
-                      Rp {formatPrice(priceOffline)}
-                    </span>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* CTA Button - Always at bottom */}
         <Link
