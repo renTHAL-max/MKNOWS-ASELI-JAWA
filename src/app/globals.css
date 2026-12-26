@@ -253,7 +253,7 @@
   }
 }
 
-/* Tablet landscape / iPad Air → 3 kolom */
+/* Tablet landscape / iPad Air ΓåÆ 3 kolom */
 @media (min-width: 768px) and (max-width: 1199px) {
   .service-card {
     width: 30% !important;
@@ -261,14 +261,14 @@
   }
 }
 
-/* Tablet portrait → 2 kolom */
+/* Tablet portrait ΓåÆ 2 kolom */
 @media (min-width: 600px) and (max-width: 767px) {
   .service-card {
     width: 45% !important;
   }
 }
 
-/* Mobile → 1 kolom */
+/* Mobile ΓåÆ 1 kolom */
 @media (max-width: 599px) {
   .service-card {
     width: 100% !important;
@@ -421,3 +421,27 @@ body {
   height: 0 !important;
 }
 
+
+/* ── About Us scroll columns ── */
+.scroll-col {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 75%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 75%, transparent 100%);
+}
+
+@keyframes scrollUp {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes scrollDown {
+  0%   { transform: translateY(-50%); }
+  100% { transform: translateY(0); }
+}
+
+.animate-scroll-up {
+  animation: scrollUp 18s linear infinite;
+}
+
+.animate-scroll-down {
+  animation: scrollDown 18s linear infinite;
+}

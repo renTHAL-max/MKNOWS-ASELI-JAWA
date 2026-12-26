@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { motion } from "framer-motion";
 import Link from "next/link";
 import {
   FaChalkboardTeacher,
@@ -174,188 +175,190 @@ Tingkatkan bisnis anda dengan Content Creation berkualitas tinggi! Konten yang b
   );
 
   return (
-    <section className="bg-white text-center">
-      {/* ===== Judul ===== */}
-      <h2 className="text-4xl md:text-6xl lg:text-7xl font-montserrat font-bold mb-6 text-[#065346]">
-        <span className="text-[#B9F443]">Our</span>{" "}
-        <span className="text-[#4697CE]">Services</span>
-      </h2>
-      <p className="text-[#02353C] mb-12 text-[20px] lg:text-[30px] md:text-[23px] font-montserrat">
-        Solusi kami untuk transformasi dan pengembangan organisasi Anda
-      </p>
+    <section className="bg-white text-center py-10 px-6">
+      <div className="max-w-7xl mx-auto">
+        {/* ===== Judul ===== */}
+        <h2 className="text-4xl md:text-6xl lg:text-7xl font-montserrat font-bold mb-6 text-[#065346]">
+          <span className="text-[#B9F443]">Our</span>{" "}
+          <span className="text-[#4697CE]">Services</span>
+        </h2>
+        <p className="text-[#02353C] mb-12 text-[20px] lg:text-[30px] md:text-[23px] font-montserrat">
+          Solusi kami untuk transformasi dan pengembangan organisasi Anda
+        </p>
 
-      {/* ===== Tabs ===== */}
-      <div className="w-full overflow-x-auto whitespace-nowrap mb-8">
-        <div className="flex flex-nowrap justify-center items-center gap-1 overflow-x-auto w-max mx-auto">
-          {[
-            {
-              key: "training",
-              label: "Training",
-              icon: <FaChalkboardTeacher />,
-            },
-            { key: "consulting", label: "Consulting", icon: <FaChartLine /> },
-            { key: "digitalisasi", label: "Digitalisasi", icon: <FaGlobe /> },
-          ].map(({ key, label, icon }) => (
-            <button
-              key={key}
-              onClick={() => setActiveTab(key)}
-              className={`overflow-x-auto flex justify-center items-center gap-2 px-2 py-2 md:px-5 md:py-4 lg:px-5 lg:py-3 text-[12px] md:text-[18px] lg:text-[30px] font-montserrat font-semibold transition-all rounded-2xl border shadow-md
-          ${
-            activeTab === key
-              ? "bg-[#4697CE] text-white border-[#4697CE]"
-              : "bg-white text-[#7A7A7A] border-gray-300 hover:bg-[#E3F2FD]"
-          }`}
-            >
-              {icon}
-              {label}
-            </button>
-          ))}
+        {/* ===== Tabs ===== */}
+        <div className="w-full overflow-x-auto whitespace-nowrap mb-8">
+          <div className="inline-flex items-center gap-2 border border-gray-200 rounded-full bg-white px-2 py-1.5 shadow-sm">
+            {[
+              { key: "training",    label: "Training",    icon: <FaChalkboardTeacher size={14} /> },
+              { key: "consulting",  label: "Consulting",  icon: <FaChartLine size={14} /> },
+              { key: "digitalisasi",label: "Digitalisasi",icon: <FaGlobe size={14} /> },
+            ].map(({ key, label, icon }) => (
+              <button
+                key={key}
+                onClick={() => setActiveTab(key)}
+                className="relative flex items-center gap-2 px-5 py-2 rounded-full text-sm font-montserrat font-semibold transition-colors"
+              >
+                {activeTab === key && (
+                  <motion.span
+                    layoutId="services-pill"
+                    className="absolute inset-0 bg-[#4697CE] rounded-full"
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  />
+                )}
+                <span className={`relative z-10 flex items-center gap-2 ${activeTab === key ? "text-white" : "text-gray-500 hover:text-[#02353C]"}`}>
+                  {icon}
+                  {label}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
+
+        {/* ========================= KONTEN ========================= */}
+        <div className="max-w-6xl mx-auto text-[24px] px-4 md:px-6 mt-8 pb-10">
+          {/* ========================= TRAINING ========================= */}
+          {activeTab === "training" && (
+            <div className="flex flex-col items-center gap-8 lg:gap-10">
+              <div className="flex gap-6 lg:gap-8 justify-center flex-wrap">
+                <ServiceCard
+                  href="/training/public-in-house-training"
+                  icon={
+                    <FaUserFriends className="text-green-500 text-3xl" />
+                  }
+                  title="Public & In-house Training"
+                  text="Pelatihan khusus bagi perusahaan dengan materi yang disesuaikan."
+                />
+                <ServiceCard
+                  href="/training/bootcamp"
+                  icon={<FaRocket className="text-green-500 text-3xl" />}
+                  title="Bootcamp Program"
+                  text="Pelatihan intensif dengan metodologi accelerated learning."
+                />
+                <ServiceCard
+                  href="/training/outbound-gallery"
+                  icon={<FaMountain className="text-green-500 text-3xl" />}
+                  title="Outbound & Event"
+                  text="Team building dan adventure learning."
+                />
+              </div>
+
+              <div className="flex gap-6 lg:gap-8 justify-center flex-wrap">
+                <ServiceCard
+                  href="/training/lms"
+                  icon={
+                    <FaGraduationCap className="text-green-500 text-3xl" />
+                  }
+                  title="Learning Management System"
+                  text="Platform pembelajaran digital."
+                />
+                <ServiceCard
+                  href="/training/lms-pengembangan"
+                  icon={<FaCogs className="text-green-500 text-3xl" />}
+                  title="Pengembangan LMS Kustom"
+                  text="Pembuatan LMS sesuai kebutuhan organisasi."
+                />
+              </div>
+            </div>
+          )}
+
+          {/* ========================= CONSULTING ========================= */}
+          {activeTab === "consulting" && (
+            <div className="flex flex-col items-center gap-8 lg:gap-10">
+              <div className="flex gap-6 lg:gap-8 justify-center flex-wrap">
+                <ServiceCard
+                  href="/consulting/brand-consulting"
+                  icon={<FaBuilding className="text-green-500 text-3xl" />}
+                  title="Brand Consulting"
+                  text="Pembuatan & penguatan identitas brand."
+                />
+                <ServiceCard
+                  href="/consulting/executive-coaching"
+                  icon={<FaUserTie className="text-green-500 text-3xl" />}
+                  title="Executive Coaching"
+                  text="Program pengembangan personal bagi eksekutif."
+                />
+                <ServiceCard
+                  href="/consulting/hybrid-officer-development"
+                  icon={<FaUsersCog className="text-green-500 text-3xl" />}
+                  title="Hybrid Officer Development"
+                  text="Seleksi, pelatihan, coaching & counseling."
+                />
+                <ServiceCard
+                  href="/consulting/assessment-technical-competency"
+                  icon={<FaAward className="text-green-500 text-3xl" />}
+                  title="Assessment Competency"
+                  text="Pembuatan kamus & assessment kompetensi teknis."
+                />
+              </div>
+            </div>
+          )}
+
+          {/* ========================= DIGITALISASI (POPUP VERSION) ========================= */}
+          {activeTab === "digitalisasi" && (
+            <div className="flex flex-col items-center gap-8 lg:gap-10">
+              <div className="flex gap-8 flex-wrap justify-center ipad-grid-3">
+                <ServiceCardModal
+                  icon={<FaRobot className="text-green-500 text-3xl" />}
+                  title="Solusi AI"
+                  text="RPA & AI Agent untuk automasi kerja."
+                  onClick={() => setOpenPopup("Solusi_AI")}
+                />
+                <ServiceCardModal
+                  icon={<FaCode className="text-green-500 text-3xl" />}
+                  title="Web Development"
+                  text="Pembuatan website profesional bisnis."
+                  onClick={() => setOpenPopup("Web_Development")}
+                />
+                <ServiceCardModal
+                  icon={<FaMobileAlt className="text-green-500 text-3xl" />}
+                  title="Apps Development"
+                  text="Pengembangan aplikasi mobile inovatif."
+                  onClick={() => setOpenPopup("Apps_Development")}
+                />
+              </div>
+
+              <div className="flex gap-8 flex-wrap justify-center ipad-grid-3">
+                <ServiceCardModal
+                  icon={<FaGamepad className="text-green-500 text-3xl" />}
+                  title="Pengembangan Game"
+                  text="Game 2D, 3D, VR, XR."
+                  onClick={() => setOpenPopup("Pengembangan_Game")}
+                />
+                <ServiceCardModal
+                  icon={<FaBullhorn className="text-green-500 text-3xl" />}
+                  title="Digital Marketing"
+                  text="Strategi pemasaran digital efektif."
+                  onClick={() => setOpenPopup("Digital_Marketing")}
+                />
+                <ServiceCardModal
+                  icon={<FaVideo className="text-green-500 text-3xl" />}
+                  title="Content Creator"
+                  text="Produksi konten kreatif digital."
+                  onClick={() => setOpenPopup("Content_Creator")}
+                />
+              </div>
+
+              <div className="flex justify-center ipad-grid-3">
+                <ServiceCardModal
+                  icon={
+                    <FaVrCardboard className="text-green-500 text-3xl" />
+                  }
+                  title="Virtual Reality & XR"
+                  text="Solusi simulasi interaktif imersif."
+                  onClick={() => setOpenPopup("Virtual_Reality_&_XR")}
+                />
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* ===== RENDER POPUP ===== */}
+        <PopupModal
+          data={openPopup ? popupContent[openPopup] : null}
+          onClose={() => setOpenPopup(null)}
+        />
       </div>
-
-      {/* ========================= KONTEN ========================= */}
-      <div className="max-w-6xl mx-auto text-[24px] px-4 md:px-6 mt-12 pb-20 lg:pb-40">
-        {/* ========================= TRAINING ========================= */}
-        {activeTab === "training" && (
-          <div className="flex flex-col items-center gap-8 lg:gap-10">
-            <div className="flex gap-6 lg:gap-8 justify-center flex-wrap">
-              <ServiceCard
-                href="/training/public-in-house-training"
-                icon={
-                  <FaUserFriends className="text-green-500 text-4xl mb-3" />
-                }
-                title="Public & In-house Training"
-                text="Pelatihan khusus bagi perusahaan dengan materi yang disesuaikan."
-              />
-              <ServiceCard
-                href="/training/bootcamp"
-                icon={<FaRocket className="text-green-500 text-4xl mb-3" />}
-                title="Bootcamp Program"
-                text="Pelatihan intensif dengan metodologi accelerated learning."
-              />
-              <ServiceCard
-                href="/training/outbound-gallery"
-                icon={<FaMountain className="text-green-500 text-4xl mb-3" />}
-                title="Outbound & Event"
-                text="Team building dan adventure learning."
-              />
-            </div>
-
-            <div className="flex gap-6 lg:gap-8 justify-center flex-wrap">
-              <ServiceCard
-                href="/training/lms"
-                icon={
-                  <FaGraduationCap className="text-green-500 text-4xl mb-3" />
-                }
-                title="Learning Management System"
-                text="Platform pembelajaran digital."
-              />
-              <ServiceCard
-                href="/training/lms-pengembangan"
-                icon={<FaCogs className="text-green-500 text-4xl mb-3" />}
-                title="Pengembangan LMS Kustom"
-                text="Pembuatan LMS sesuai kebutuhan organisasi."
-              />
-            </div>
-          </div>
-        )}
-
-        {/* ========================= CONSULTING ========================= */}
-        {activeTab === "consulting" && (
-          <div className="flex flex-col items-center gap-8 lg:gap-10">
-            <div className="flex gap-6 lg:gap-8 justify-center flex-wrap">
-              <ServiceCard
-                href="/consulting/brand-consulting"
-                icon={<FaBuilding className="text-green-500 text-4xl mb-4" />}
-                title="Brand Consulting"
-                text="Pembuatan & penguatan identitas brand."
-              />
-              <ServiceCard
-                href="/consulting/executive-coaching"
-                icon={<FaUserTie className="text-green-500 text-4xl mb-3" />}
-                title="Executive Coaching"
-                text="Program pengembangan personal bagi eksekutif."
-              />
-              <ServiceCard
-                href="/consulting/hybrid-officer-development"
-                icon={<FaUsersCog className="text-green-500 text-4xl mb-3" />}
-                title="Hybrid Officer Development"
-                text="Seleksi, pelatihan, coaching & counseling."
-              />
-              <ServiceCard
-                href="/consulting/assessment-technical-competency"
-                icon={<FaAward className="text-green-500 text-4xl mb-3" />}
-                title="Assessment Competency"
-                text="Pembuatan kamus & assessment kompetensi teknis."
-              />
-            </div>
-          </div>
-        )}
-
-        {/* ========================= DIGITALISASI (POPUP VERSION) ========================= */}
-        {activeTab === "digitalisasi" && (
-          <div className="flex flex-col items-center gap-8 lg:gap-10">
-            <div className="flex gap-8 flex-wrap justify-center ipad-grid-3">
-              <ServiceCardModal
-                icon={<FaRobot className="text-green-500 text-4xl mb-3" />}
-                title="Solusi AI"
-                text="RPA & AI Agent untuk automasi kerja."
-                onClick={() => setOpenPopup("Solusi_AI")}
-              />
-              <ServiceCardModal
-                icon={<FaCode className="text-green-500 text-4xl mb-3" />}
-                title="Web Development"
-                text="Pembuatan website profesional bisnis."
-                onClick={() => setOpenPopup("Web_Development")}
-              />
-              <ServiceCardModal
-                icon={<FaMobileAlt className="text-green-500 text-4xl mb-3" />}
-                title="Apps Development"
-                text="Pengembangan aplikasi mobile inovatif."
-                onClick={() => setOpenPopup("Apps_Development")}
-              />
-            </div>
-
-            <div className="flex gap-8 flex-wrap justify-center ipad-grid-3">
-              <ServiceCardModal
-                icon={<FaGamepad className="text-green-500 text-4xl mb-3" />}
-                title="Pengembangan Game"
-                text="Game 2D, 3D, VR, XR."
-                onClick={() => setOpenPopup("Pengembangan_Game")}
-              />
-              <ServiceCardModal
-                icon={<FaBullhorn className="text-green-500 text-4xl mb-3" />}
-                title="Digital Marketing"
-                text="Strategi pemasaran digital efektif."
-                onClick={() => setOpenPopup("Digital_Marketing")}
-              />
-              <ServiceCardModal
-                icon={<FaVideo className="text-green-500 text-4xl mb-3" />}
-                title="Content Creator"
-                text="Produksi konten kreatif digital."
-                onClick={() => setOpenPopup("Content_Creator")}
-              />
-            </div>
-
-            <div className="flex justify-center ipad-grid-3">
-              <ServiceCardModal
-                icon={
-                  <FaVrCardboard className="text-green-500 text-4xl mb-3" />
-                }
-                title="Virtual Reality & XR"
-                text="Solusi simulasi interaktif imersif."
-                onClick={() => setOpenPopup("Virtual_Reality_&_XR")}
-              />
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* ===== RENDER POPUP ===== */}
-      <PopupModal
-        data={openPopup ? popupContent[openPopup] : null}
-        onClose={() => setOpenPopup(null)}
-      />
     </section>
   );
 }
@@ -376,12 +379,14 @@ function ServiceCard({
 }) {
   return (
     <Link href={href} className="flex justify-center m-2">
-      <div className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition border-[3px] border-gray-300 hover:border-gray-400 cursor-pointer flex flex-col items-center text-center w-[240px] h-[240px] md:w-[280px] md:h-[240px]">
-        {icon}
-        <h3 className="text-[#4697CE] text-[18px] md:text-[20px] font-montserrat mb-2 font-semibold">
+      <div className="group bg-white p-6 rounded-2xl border border-gray-200 hover:bg-[#4697CE] hover:border-[#4697CE] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col items-center text-center w-[200px] h-[220px] md:w-[220px] md:h-[220px]">
+        <span className="inline-flex mb-4 text-[#70B946] group-hover:text-white text-3xl transition-colors duration-300">
+          {icon}
+        </span>
+        <h3 className="text-[#02353C] group-hover:text-white text-[15px] md:text-[16px] font-montserrat mb-2 font-bold leading-snug transition-colors duration-300">
           {title}
         </h3>
-        <p className="text-black font-montserrat text-[14px] md:text-[16px]">{text}</p>
+        <p className="text-gray-400 group-hover:text-white/80 font-montserrat text-[12px] md:text-[13px] leading-relaxed transition-colors duration-300">{text}</p>
       </div>
     </Link>
   );
@@ -404,13 +409,15 @@ function ServiceCardModal({
   return (
     <div
       onClick={onClick}
-      className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition border-[3px] border-gray-300 hover:border-gray-400 cursor-pointer flex flex-col items-center text-center w-[240px] h-[240px] md:w-[280px] md:h-[240px] m-2"
+      className="group bg-white p-6 rounded-2xl border border-gray-200 hover:bg-[#4697CE] hover:border-[#4697CE] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col items-center text-center w-[200px] h-[220px] md:w-[220px] md:h-[220px] m-2"
     >
-      {icon}
-      <h3 className="text-[#4697CE] text-[18px] md:text-[20px] font-montserrat mb-2 font-semibold">
+      <span className="inline-flex mb-4 text-[#70B946] group-hover:text-white text-3xl transition-colors duration-300">
+        {icon}
+      </span>
+      <h3 className="text-[#02353C] group-hover:text-white text-[15px] md:text-[16px] font-montserrat mb-2 font-bold leading-snug transition-colors duration-300">
         {title}
       </h3>
-      <p className="text-black font-montserrat text-[14px] md:text-[16px]">{text}</p>
+      <p className="text-gray-400 group-hover:text-white/80 font-montserrat text-[12px] md:text-[13px] leading-relaxed transition-colors duration-300">{text}</p>
     </div>
   );
 }
@@ -431,8 +438,8 @@ function PopupModal({
 }) {
   if (!data) return null;
 
-  const handleOverlay = (e: any) => {
-    if (e.target.id === "overlay") onClose();
+  const handleOverlay = (e: React.MouseEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLDivElement).id === "overlay") onClose();
   };
 
   return (
@@ -444,7 +451,7 @@ function PopupModal({
     >
       <div
         className="relative bg-white rounded-2xl shadow-2xl 
-                   w-full w-full max-w-2xl md:max-w-3xl lg:max-w-4xl
+                   w-full max-w-2xl md:max-w-3xl lg:max-w-4xl
                    overflow-hidden animate-scaleIn
                    flex flex-col md:flex-row"
       >
@@ -453,7 +460,7 @@ function PopupModal({
           onClick={onClose}
           className="absolute right-4 top-4 text-3xl font-montserrat font-bold text-black hover:text-gray-600"
         >
-          ×
+          ├ù
         </button>
 
         {/* LEFT IMAGE */}

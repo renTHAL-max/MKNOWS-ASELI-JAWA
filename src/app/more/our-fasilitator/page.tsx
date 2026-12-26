@@ -69,20 +69,20 @@ export default function OurFacilitator() {
         di keseharian menjabat sebagai Corporate Secretary.  Beliau berlatar belakang pendidikan sarjana akuntansi dari FEBUI. Pengalaman professional dimulai 
         sebagai Management Trainee di Bank Bumi Daya yang kemudian menjadi Bank Mandiri. Selanjutnya menapaki karir sebagai Marketing Officer Kanwil 
         Sumbagsel & Babel, Wakil Pimpinan Cabang Mabes TNI Cilangkap, Pimpinan Cabang Jakarta Condet, dan terakhir Cabang Jakarta Bendungan Hilir.  Selain itu 
-        juga penah menjadi Senior Leader di asuransi ternama dan kerap memenangkan kontes ke Asia dan Eropa.`,
+        juga penah menjadi Senior Leader di asuransi ternama dan kerap memenangkan kontes ke┬áAsia┬ádan┬áEropa.`,
       linkedin: "https://www.linkedin.com/in/bunaiya",
       youtube: "https://www.youtube.com",
     },
 
     {
-      name: "Ricky Dahlan, SE, Akt, MM",
+      name: "Ricky Dahlan, SE, Akt,┬áMM",
       img: "/images/our-fasilitator/Ricky Dahlan 1.jpg",
       desc: `Ricky Dahlan adalah Senior Consultant/Trainer dan Direktur M-Knows Consulting yang berlatar belakang pendidikan Sarjana (S1) Akuntansi FEBUI dan Magister (S2) 
         Manajemen Keuangan Universitas Gadjah Mada, semuanya dengan menerima bea siswa prestasi. Ricky Dahlan memulai karir sebagai CPR di Citibank Card Center, lalu menekuni 
         bidang Audit di Ernst & Young (Kantor Akuntan 4 besar dunia). Kemudian Ricky meniti karir bidang Treasury & Capital Market di Bank Mandiri dan Bank Danamon hingga 
         mencapai level Assistant Vice President. Setelah dari bank, Ricky berkiprah di Trimegah Securities sebagai Head of Debt Trading dan Batasa Capital sebagai Direktur Utama.
         Sebagai Trainer, Ricky memulainya dari tahun 2007 dan saat ini memegang sertifikat kompetensi atau kualifikasi dari BNSP Sebagai Master Trainer, Kepala Lembaga 
-        Pelatihan, dan Manajer Human Capital.`,
+        Pelatihan, dan Manajer┬áHuman┬áCapital.`,
       linkedin: "https://www.linkedin.com/in/bunaiya",
       youtube: "https://www.youtube.com",
     },
@@ -92,58 +92,22 @@ export default function OurFacilitator() {
       desc: `Berpengalaman sebagai praktisi selama lebih dari 12 tahun diberagam Industri antara lain Multifinance, Bursa Keuangan, Penerbangan, Kontraktor, dan Pendidikan. 
         Kelas yang Santy bawakan senantiasa Fun dan Energik. Pengetahuan beliau bersifat Aplikatif, sangat sesuai bagi mereka yang bekerja dibagian Operasional secara 
         menyeluruh, khususnya di bidang Sales, Credit Analisis, Collection dan Customer Service.  Selain materi teknis-operasional, Santy juga membawakan materi soft skills 
-        M-Knows dibidang Communication dan Leadership untuk jajaran manajemen menengah kebawah`,
+        M-Knows dibidang Communication dan Leadership untuk jajaran manajemen menengah┬ákebawah`,
       linkedin: "https://www.linkedin.com/in/bunaiya",
       youtube: "https://www.youtube.com",
     },
   ];
 
   return (
-    <div className="relative min-h-screen bg-cover bg-center bg-no-repeat text-gray-900">
+    <div className="relative min-h-screen bg-cover bg-center bg-no-repeat text-gray-900 pt-[80px]">
       <div className="fixed inset-0 bg-white/65 -z-10"></div>
-
-      <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between bg-[#083b44] w-[full] h-[122px] px-[60px] py-3 shadow-lg text-white font-montserrat mx-auto">
-        <div className="logo">
-          <img
-            src="logos/M-Knows.png"
-            alt="M-Knows Consulting"
-            className="h-12 object-contain"
-          />
-        </div>
-        <nav className="flex gap-[2cm]">
-          <a
-            href="#"
-            className="text-lg hover:text-[#d1e7e0] transition-colors"
-          >
-            Home
-          </a>
-          <a
-            href="#"
-            className="text-lg hover:text-[#d1e7e0] transition-colors"
-          >
-            New Training
-          </a>
-          <a
-            href="#"
-            className="text-lg hover:text-[#d1e7e0] transition-colors"
-          >
-            Our Services
-          </a>
-          <a
-            href="#"
-            className="text-lg hover:text-[#d1e7e0] transition-colors"
-          >
-            More
-          </a>
-        </nav>
-      </header>
 
       {/* ===== OUR FACILITATOR SECTION ===== */}
       <section className="relative flex flex-col items-center justify-center bg-[#f5f5f5]">
         {/* Gambar hero */}
         <div className="relative w-full h-[384px] overflow-hidden">
           <img
-            src="images/our-fasilitator/hero.jpg"
+            src="/images/our-fasilitator/hero.jpg"
             alt="Our Facilitator"
             className="w-full h-[384px] object-cover"
           />
@@ -157,7 +121,7 @@ export default function OurFacilitator() {
           </div>
         </div>
 
-        {/* 2 card besar – nimpa sedikit gambar (3 cm aja) */}
+        {/* 2 card besar ΓÇô nimpa sedikit gambar (3 cm aja) */}
         <div className="relative -mt-[30px] z-10 w-full px-6 sm:px-10 md:px-[60px] lg:px-[100px]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[30px] justify-items-center w-full">
             {facilitators.slice(0, 2).map((fasil, i) => (

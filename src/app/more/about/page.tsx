@@ -47,7 +47,7 @@ const page = () => {
                   aplikasi pendidikan (web dan app), solusi artificial
                   intelligence untuk industri keuangan dan pendidikan, serta
                   solusi virtual reality dan pembuatan game yang merupakan induk
-                  perusahaan dari PT. Menara Pengetahuan Indonesia,  perusahaan
+                  perusahaan dari PT. Menara Pengetahuan Indonesia,┬á perusahaan
                   yang bergerak dalam bidang jasa pendidikan dan pelatihan,
                   berkantor pusat di Jakarta dan memiliki cabang di Surabaya.
                 </p>
@@ -59,7 +59,7 @@ const page = () => {
                   Surabaya, M-Knows Consulting telah sukses melayani beragam
                   perusahaan dengan kualitas kerja yang memuaskan, sesuai
                   keahliannya dan pendekatan konsultasi yang menekankan pada
-                  sifat Applicative, Contemporary, High Impact,  Fun &
+                  sifat Applicative, Contemporary, High Impact, ┬áFun &
                   Motivational.
                 </p>
               </div>
@@ -135,7 +135,7 @@ const page = () => {
                 <p className="text-gray-600 text-2xl text-justify">
                   Kami pastikan model pelatihan kontemporer, lebih baik
                   dibandingkan pendekatan yang klasik dan konservatif. We Are
-                  Strong In “Activity Based Learning”.
+                  Strong In ΓÇ£Activity Based LearningΓÇ¥.
                 </p>
               </div>
             </div>

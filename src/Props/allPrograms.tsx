@@ -77,61 +77,43 @@ export async function getAllPrograms(): Promise<TrainingProgram[]> {
             firstSeries.data.forEach((programData: any) => {
               // Extract program title (the key that's not 'id')
               const programTitle = Object.keys(programData).find(
-                (key) => key !== "id"
+                (key) => key !== "id" && key !== "sesi"
               );
 
               if (programTitle && Array.isArray(programData[programTitle])) {
                 const schedules = programData[programTitle];
 
-                // Extract dates and convert year from 2026 to 2027
+                // Extract dates (all dates already have 2027)
                 const dates = schedules
                   .filter((schedule: any) => schedule.data)
-                  .map((schedule: any) => {
-                    const dateStr = schedule.data;
-                    // Replace year 2026 with 2027 for display
-                    if (dateStr && dateStr.includes('2026')) {
-                      return dateStr.replace('2026', '2027');
-                    }
-                    return dateStr;
-                  });
+                  .map((schedule: any) => schedule.data);
 
-                // Count total schedules to determine sesi tier
-                const totalSchedules = schedules.length;
+                // Get sesi count from database (added by fix-sesi-count.cjs)
+                // If not available, fallback to schedule count
+                const sesiCount = programData.sesi || schedules.length;
                 
-                // Determine pricing tiers based on Excel data:
-                // Tier 1 (4 sesi): 1 Day - Online: Rp 2.100.000 | Offline: Rp 2.900.000
-                // Tier 2 (8 sesi): 2 Days - Online: Rp 3.500.000 | Offline: Rp 5.800.000
-                // Tier 3 (12 sesi): 3 Days - Online: Rp 4.900.000 | Offline: Rp 8.700.000
+                // Determine pricing tiers based on VERSI BARU.xlsx:
+                // 4 sesi = 1 Day   → Online: Rp 2.100.000 | Offline: Rp 2.900.000
+                // 8 sesi = 2 Days  → Online: Rp 3.500.000 | Offline: Rp 5.800.000
+                // 12 sesi = 3 Days → Online: Rp 4.900.000 | Offline: Rp 8.700.000
                 
                 let duration: string;
                 let priceOnline: number;
                 let priceOffline: number;
                 
-                // Determine tier based on schedule count
-                if (totalSchedules >= 10) {
-                  // Tier 3: 12 sesi programs (high complexity)
-                  duration = "3 Days";
-                  priceOnline = 4900000;  // Rp 4.900.000
-                  priceOffline = 8700000; // Rp 8.700.000
-                } else if (totalSchedules >= 6) {
-                  // Tier 2: 8 sesi programs (medium complexity)
-                  duration = "2 Days";
-                  priceOnline = 3500000;  // Rp 3.500.000
-                  priceOffline = 5800000; // Rp 5.800.000
-                } else {
-                  // Tier 1: 4 sesi programs (standard)
-                  duration = "1 Day";
-                  priceOnline = 2100000;  // Rp 2.100.000
-                  priceOffline = 2900000; // Rp 2.900.000
-                }
-                
-                // Override based on title keywords for accuracy
-                const titleLower = programTitle.toLowerCase();
-                if (titleLower.includes("3 hari") || titleLower.includes("3-hari")) {
+                // Determine tier based on sesi count from Excel
+                if (sesiCount >= 12) {
+                  // 12 sesi = 3 Days
                   duration = "3 Days";
                   priceOnline = 4900000;
                   priceOffline = 8700000;
-                } else if (titleLower.includes("1 hari") || titleLower.includes("1-hari")) {
+                } else if (sesiCount >= 8) {
+                  // 8 sesi = 2 Days
+                  duration = "2 Days";
+                  priceOnline = 3500000;
+                  priceOffline = 5800000;
+                } else {
+                  // 4 sesi = 1 Day
                   duration = "1 Day";
                   priceOnline = 2100000;
                   priceOffline = 2900000;
