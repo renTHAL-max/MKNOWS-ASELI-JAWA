@@ -17,6 +17,7 @@ interface TrainingProgramCardProps {
   priceOnline?: number;
   priceOffline?: number;
   pdfUrl?: string; // PDF download link
+  seriesEndpoint?: string; // Series for PDF lookup
 }
 
 const TrainingProgramCard: React.FC<TrainingProgramCardProps> = ({
@@ -31,6 +32,7 @@ const TrainingProgramCard: React.FC<TrainingProgramCardProps> = ({
   priceOnline,
   priceOffline,
   pdfUrl, // PDF URL prop
+  seriesEndpoint, // Series endpoint for PDF
 }) => {
   // Format price to jt format (e.g., 2,9jt or 5,8jt)
   const formatPrice = (price?: number) => {
@@ -85,25 +87,6 @@ const TrainingProgramCard: React.FC<TrainingProgramCardProps> = ({
             <p className="relative z-10 leading-relaxed font-medium">{title}</p>
           </div>
         </div>
-
-        {/* PDF Badge - Below Title */}
-        {pdfUrl && (
-          <div className="mb-3">
-            <a
-              href={pdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block"
-            >
-              <span className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-montserrat font-semibold shadow-md flex items-center gap-2 transition-all duration-200 hover:shadow-lg">
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" />
-                </svg>
-                PDF
-              </span>
-            </a>
-          </div>
-        )}
 
         {/* Mode (Online/Offline/Both) - Below Title */}
         {mode && (
@@ -207,7 +190,7 @@ const TrainingProgramCard: React.FC<TrainingProgramCardProps> = ({
 
         {/* CTA Button - Always at bottom */}
         <Link
-          href={`/training/preview-jadwal?title=${encodeURIComponent(title)}`}
+          href={`/training/preview-jadwal?title=${encodeURIComponent(title)}${pdfUrl ? `&pdf=${encodeURIComponent(pdfUrl)}` : ''}${seriesEndpoint ? `&series=${encodeURIComponent(seriesEndpoint)}` : ''}`}
           className="block w-full text-center bg-[#70B946] hover:bg-[#5fa037] text-white font-montserrat font-semibold py-3 px-4 rounded-xl transition-all duration-300 transform group-hover:scale-105 mt-auto flex items-center justify-center gap-2"
         >
           <svg

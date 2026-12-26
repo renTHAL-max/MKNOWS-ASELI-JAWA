@@ -156,6 +156,7 @@ const NewTrainingPage: React.FC<NewTrainingPageProps> = ({ programs }) => {
                   priceOnline={program.priceOnline}
                   priceOffline={program.priceOffline}
                   pdfUrl={program.pdfUrl}
+                  seriesEndpoint={program.series}
                   slug={`/training/program/${program.id}`}
                   index={startIndex + index}
                 />
