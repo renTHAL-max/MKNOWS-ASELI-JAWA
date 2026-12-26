@@ -16,6 +16,7 @@ interface TrainingProgramCardProps {
   index?: number;
   priceOnline?: number;
   priceOffline?: number;
+  pdfUrl?: string; // PDF download link
 }
 
 const TrainingProgramCard: React.FC<TrainingProgramCardProps> = ({
@@ -29,6 +30,7 @@ const TrainingProgramCard: React.FC<TrainingProgramCardProps> = ({
   index = 0,
   priceOnline,
   priceOffline,
+  pdfUrl, // PDF URL prop
 }) => {
   // Format price to jt format (e.g., 2,9jt or 5,8jt)
   const formatPrice = (price?: number) => {
@@ -186,7 +188,9 @@ const TrainingProgramCard: React.FC<TrainingProgramCardProps> = ({
 
         {/* CTA Button - Always at bottom */}
         <Link
-          href={`/training/preview-jadwal?title=${encodeURIComponent(title)}`}
+          href={pdfUrl || `/training/preview-jadwal?title=${encodeURIComponent(title)}`}
+          target={pdfUrl ? "_blank" : undefined}
+          rel={pdfUrl ? "noopener noreferrer" : undefined}
           className="block w-full text-center bg-[#70B946] hover:bg-[#5fa037] text-white font-montserrat font-semibold py-3 px-4 rounded-xl transition-all duration-300 transform group-hover:scale-105 mt-auto flex items-center justify-center gap-2"
         >
           <svg
@@ -199,10 +203,13 @@ const TrainingProgramCard: React.FC<TrainingProgramCardProps> = ({
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeWidth={2}
-              d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              d={pdfUrl 
+                ? "M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                : "M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              }
             />
           </svg>
-          Download
+          {pdfUrl ? "Download PDF" : "Lihat Jadwal"}
         </Link>
       </div>
 

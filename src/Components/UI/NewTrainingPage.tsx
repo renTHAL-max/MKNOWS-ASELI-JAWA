@@ -15,6 +15,7 @@ interface TrainingProgram {
   imageSrc: string;
   priceOnline?: number;
   priceOffline?: number;
+  pdfUrl?: string;
 }
 
 interface NewTrainingPageProps {
@@ -154,6 +155,7 @@ const NewTrainingPage: React.FC<NewTrainingPageProps> = ({ programs }) => {
                   duration={program.duration}
                   priceOnline={program.priceOnline}
                   priceOffline={program.priceOffline}
+                  pdfUrl={program.pdfUrl}
                   slug={`/training/program/${program.id}`}
                   index={startIndex + index}
                 />
